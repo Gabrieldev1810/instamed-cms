@@ -3,16 +3,23 @@ from functools import lru_cache
 from urllib.parse import quote_plus
 
 class Settings(BaseSettings):
+    """
+    Configuration settings for InstaMed CMS.
+    
+    All values below are DEFAULT FALLBACKS only.
+    Actual values are read from .env file in this directory.
+    Never put real credentials in this config file!
+    """
     # Database Configuration - Read from .env file
     DB_TYPE: str = "mysql"
     DB_HOST: str = "localhost"
     DB_PORT: int = 3306
-    DB_NAME: str = "instamed_ai"
-    DB_USER: str = "root"
-    DB_PASSWORD: str = ""
+    DB_NAME: str = "database_name"
+    DB_USER: str = "username"
+    DB_PASSWORD: str = "password"
     
     # JWT Configuration - Read from .env file
-    SECRET_KEY: str = "your-super-secret-jwt-key-here"
+    SECRET_KEY: str = "change-this-secret-key-in-production"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
@@ -22,7 +29,7 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     
     # CORS Configuration - Read from .env file
-    ALLOWED_ORIGINS: str = "https://cai.instamedications.com,http://localhost:3000,http://localhost:5173"
+    ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:5173"
     
     class Config:
         env_file = ".env"
