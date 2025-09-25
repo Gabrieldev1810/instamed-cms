@@ -3,25 +3,25 @@ from functools import lru_cache
 from urllib.parse import quote_plus
 
 class Settings(BaseSettings):
-    # Database Configuration
+    # Database Configuration - Read from .env file
     DB_TYPE: str = "mysql"
     DB_HOST: str = "localhost"
     DB_PORT: int = 3306
     DB_NAME: str = "instamed_ai"
     DB_USER: str = "root"
-    DB_PASSWORD: str = "$l92Lo7qTB@037HGTnps_"
+    DB_PASSWORD: str = ""
     
-    # JWT Configuration
+    # JWT Configuration - Read from .env file
     SECRET_KEY: str = "your-super-secret-jwt-key-here"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
-    # API Configuration
+    # API Configuration - Read from .env file
     API_HOST: str = "0.0.0.0"
     API_PORT: int = 8000
     DEBUG: bool = True
     
-    # CORS Configuration
+    # CORS Configuration - Read from .env file
     ALLOWED_ORIGINS: str = "https://cai.instamedications.com,http://localhost:3000,http://localhost:5173"
     
     class Config:
