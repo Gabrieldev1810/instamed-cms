@@ -1,0 +1,37 @@
+# Flask and Server
+Flask==3.0.0
+Flask-SocketIO==5.3.6
+gunicorn==21.2.0
+gevent==23.9.1
+gevent-websocket==0.10.1
+python-dotenv==1.0.0
+requests==2.31.0
+
+# FastAPI and Authentication
+fastapi==0.104.1
+uvicorn==0.24.0
+PyJWT==2.8.0
+pydantic==2.5.0
+
+# Google Cloud & AI
+google-cloud-aiplatform==1.38.1
+google-cloud-texttospeech==2.14.2
+google-api-python-client==2.108.0
+google-auth-oauthlib==1.1.0
+google-auth-httplib2==0.1.1
+grpcio==1.59.0
+
+# Speech and Audio
+SpeechRecognition==3.10.0
+pydub==0.25.1
+Pillow==10.1.0
+
+# Telephony
+twilio==8.9.1
+
+# Database Drivers (include both for flexibility)
+psycopg2-binary==2.9.9
+mysql-connector-python==8.2.0
+
+# Utilities
+python-dateutil==2.8.2

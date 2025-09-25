@@ -1,0 +1,48 @@
+from pydantic_settings import BaseSettings
+from functools import lru_cache
+from urllib.parse import quote_plus
+
+class Settings(BaseSettings):
+    # Database Configuration
+    DB_TYPE: str = "mysql"
+    DB_HOST: str = "localhost"
+    DB_PORT: int = 3306
+    DB_NAME: str = "instamed_ai"
+    DB_USER: str = "root"
+    DB_PASSWORD: str = "$l92Lo7qTB@037HGTnps_"
+    
+    # JWT Configuration
+    SECRET_KEY: str = "your-super-secret-jwt-key-here"
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    
+    # API Configuration
+    API_HOST: str = "0.0.0.0"
+    API_PORT: int = 8000
+    DEBUG: bool = True
+    
+    # CORS Configuration
+    ALLOWED_ORIGINS: str = "https://cai.instamedications.com,http://localhost:3000,http://localhost:5173"
+    
+    class Config:
+        env_file = ".env"
+        case_sensitive = True
+
+    @property
+    def database_url(self) -> str:
+        """Generate database URL based on DB_TYPE"""
+        # URL encode the password to handle special characters
+        encoded_password = quote_plus(self.DB_PASSWORD) if self.DB_PASSWORD else ""
+        
+        if self.DB_TYPE.lower() == "postgresql":
+            return f"postgresql://{self.DB_USER}:{encoded_password}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+        elif self.DB_TYPE.lower() == "mysql":
+            return f"mysql+mysqlconnector://{self.DB_USER}:{encoded_password}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+        elif self.DB_TYPE.lower() == "sqlite":
+            return f"sqlite:///{self.DB_NAME}"
+        else:
+            raise ValueError(f"Unsupported DB_TYPE: {self.DB_TYPE}")
+
+@lru_cache()
+def get_settings():
+    return Settings()

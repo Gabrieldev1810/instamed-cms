@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaMed AI Assistant</title>
+    <link rel='stylesheet' type='text/css' href='../static/css/fonts-line.css'/>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body id="body">
+    <div class="chat-container">
+        <div class="chat-wrap">
+            <section id="messages" class="chat-messages">
+                <div class="message bot-message">Hello! 👋 You've reached InstaMed, your partner in healthcare and medication delivery. How can I assist you today—consultations, prescriptions, or deliveries?</div>            
+                <div id="typing-indicator" class="typing-indicator" style="display: none;">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+            </section>
+            
+            <div id="preview_image" class="image-preview-area" style="display:none;"></div>
+            
+            <div class="chat-prompt-wrap">
+                <div class="chat-prompt-btn">
+                    <button id="chat_menu_button" class='grey-button'><i class="la la-plus"></i></button>
+                    <div id="chat_menu_wrap" class="chat-prompt-menu">
+                        <ul id="chat_menu_ul">
+                            <li>
+                                <div class="chat-menu-toggle">
+                                    <input type="checkbox" id="toggle_dark" class="" />
+                                    <label for="toggle_dark">Dark Theme</label>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <textarea id="chat_prompt" class="" rows="1" placeholder="Type your message here"></textarea>
+                
+                <input type="file" id="upload_image" accept="image/*" style="display: none;" multiple aria-label="Upload image">
+                
+                <div id="chat_promt_btns" class="chat-prompt-btn">
+                    <button id="button_send" class='primary-button' title='Send'><i class="la la-paper-plane"></i></button>                
+                </div>
+            </div>
+            
+            <footer class="chat-footer">
+                <div id="display_status">Connected, ready...</div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Audio player for TTS -->
+    <audio id="audio-player" style="display: none;"></audio>
+
+    <!-- Scripts -->
+    <script src="/static/js/config.js"></script>
+    <script src="/static/js/socket.js"></script>    
+    <script src="/static/js/script.js"></script>
+
+</body>
+</html>
